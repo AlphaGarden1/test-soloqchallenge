@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SoloQChallenge</title>
+<style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+  body {
+    background: radial-gradient(circle at top, #0a2a4a 0%, #050a14 60%);
+    color: #f0e6d2;
+    min-height: 100vh;
+    padding: 30px 15px;
+  }
+  h1 {
+    text-align:center;
+    font-size: 42px;
+    letter-spacing: 2px;
+    color: #c8aa6e;
+    text-shadow: 0 0 20px rgba(200,170,110,.4);
+  }
+  .sub {
+    text-align:center;
+    color:#7fd4ff;
+    margin: 8px 0 30px;
+    letter-spacing: 3px;
+    font-size: 13px;
+  }
+  .tabla {
+    max-width: 850px;
+    margin: 0 auto;
+    background: rgba(10,20,40,.85);
+    border: 1px solid #c8aa6e;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 0 40px rgba(0,0,0,.6);
+  }
+  .fila {
+    display:grid;
+    grid-template-columns: 60px 1fr 150px 90px 120px 90px;
+    padding: 16px 20px;
+    align-items:center;
+    border-bottom: 1px solid rgba(200,170,110,.15);
+  }
+  .fila:last-child { border-bottom:none; }
+  .header {
+    background:#0a1428;
+    color:#c8aa6e;
+    font-weight:bold;
+    font-size:13px;
+    letter-spacing:1px;
+  }
+  .pos { font-size:22px; font-weight:bold; }
+  .nombre { font-size:18px; font-weight:bold; color:#fff; }
+  .rango { font-weight:bold; }
+  .lp { color:#7fd4ff; font-weight:bold; }
+  .wl { color:#a0a0a0; }
+  .wr { font-weight:bold; }
+  .primero { background: linear-gradient(90deg, rgba(200,170,110,.25), transparent); }
+  .segundo { background: linear-gradient(90deg, rgba(192,192,192,.15), transparent); }
+  .tercero { background: linear-gradient(90deg, rgba(205,127,50,.15), transparent); }
+  .footer {
+    text-align:center;
+    color:#666;
+    margin-top:20px;
+    font-size:13px;
+  }
+  @media (max-width: 650px) {
+    .fila { grid-template-columns: 45px 1fr 110px 70px; }
+    .wl, .wr { display:none; }
+    h1 { font-size:30px; }
+  }
+</style>
+</head>
+<body>
+
+<h1>SOLOQCHALLENGE</h1>
+<div class="sub">LAN &bull; DE UNRANKED A LA GLORIA</div>
+
+<div class="tabla" id="tabla">
+  <div class="fila header">
+    <div>#</div><div>JUGADOR</div><div>RANGO</div><div>LP</div><div>W / L</div><div>WINRATE</div>
+  </div>
+</div>
+
+<div class="footer" id="footer">Cargando tabla...</div>
+
+<script>
+const COLORES = {
+  "IRON":"#8a8a8a", "BRONZE":"#cd7f32", "SILVER":"#c0c0c0",
+  "GOLD":"#ffd700", "PLATINUM":"#4fd1c5", "EMERALD":"#2ecc71",
+  "DIAMOND":"#7fd4ff", "MASTER":"#c86eff", "GRANDMASTER":"#ff4655",
+  "CHALLENGER":"#f0e6d2", "UNRANKED":"#666"
+};
+
+async function cargar() {
+  const res = await fetch("standings.json?cache=" + Date.now());
+  const datos = await res.json();
+  const tabla = document.getElementById("tabla");
+
+  tabla.innerHTML = `
+    <div class="fila header">
+      <div>#</div><div>JUGADOR</div><div>RANGO</div><div>LP</div><div>W / L</div><div>WINRATE</div>
+    </div>`;
+
+  datos.forEach((j, i) => {
+    const tier = j.rango.split(" ")[0];
+    const clase = i === 0 ? "primero" : i === 1 ? "segundo" : i === 2 ? "tercero" : "";
+    const medalla = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : (i + 1);
+
+    tabla.innerHTML += `
+      <div class="fila ${clase}">
+        <div class="pos">${medalla}</div>
+        <div class="nombre">${j.nombre}</div>
+        <div class="rango" style="color:${COLORES[tier] || '#fff'}">${j.rango}</div>
+        <div class="lp">${j.lp} LP</div>
+        <div class="wl">${j.wins}W ${j.losses}L</div>
+        <div class="wr" style="color:${j.winrate >= 50 ? '#2ecc71' : '#ff4655'}">${j.winrate}%</div>
+      </div>`;
+  });
+
+  document.getElementById("footer").textContent =
+    "Actualizado: " + new Date().toLocaleString("es-EC") + " · Se actualiza solo cada hora";
+}
+
+cargar();
+setInterval(cargar, 5 * 60 * 1000);
+</script>
+</body>
+</html>
