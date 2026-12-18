@@ -1,0 +1,25 @@
+name: Actualizar tabla
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python fetch_standings.py
+        env:
+          RIOT_KEY: ${{ secrets.RIOT_KEY }}
+      - run: |
+          git config user.name "bot"
+          git config user.email "bot@bot.com"
+          git add standings.json
+          git commit -m "update" || exit 0
+          git push
