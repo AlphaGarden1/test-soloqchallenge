@@ -1,0 +1,65 @@
+[
+  {
+    "nombre": "KaRMa",
+    "rango": "MASTER I",
+    "lp": 814,
+    "wins": 635,
+    "losses": 621,
+    "winrate": 50.6,
+    "total": 3614
+  },
+  {
+    "nombre": "Cerx",
+    "rango": "DIAMOND II",
+    "lp": 94,
+    "wins": 48,
+    "losses": 52,
+    "winrate": 48.0,
+    "total": 2694
+  },
+  {
+    "nombre": "Nutria Kpoper",
+    "rango": "DIAMOND II",
+    "lp": 4,
+    "wins": 92,
+    "losses": 76,
+    "winrate": 54.8,
+    "total": 2604
+  },
+  {
+    "nombre": "AlphaGarden",
+    "rango": "DIAMOND III",
+    "lp": 51,
+    "wins": 242,
+    "losses": 258,
+    "winrate": 48.4,
+    "total": 2551
+  },
+  {
+    "nombre": "Arsène",
+    "rango": "EMERALD I",
+    "lp": 75,
+    "wins": 18,
+    "losses": 14,
+    "winrate": 56.2,
+    "total": 2375
+  },
+  {
+    "nombre": "ŁUŠT",
+    "rango": "EMERALD I",
+    "lp": 75,
+    "wins": 136,
+    "losses": 122,
+    "winrate": 52.7,
+    "total": 2375
+  },
+  {
+    "nombre": "papoi",
+    "rango": "EMERALD IV",
+    "lp": 22,
+    "wins": 115,
+    "losses": 124,
+    "winrate": 48.1,
+    "total": 2022
+  }
+]
