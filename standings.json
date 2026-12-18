@@ -19,12 +19,12 @@
   },
   {
     "nombre": "Nutria Kpoper",
-    "rango": "DIAMOND II",
-    "lp": 4,
+    "rango": "DIAMOND III",
+    "lp": 83,
     "wins": 92,
-    "losses": 76,
-    "winrate": 54.8,
-    "total": 2604
+    "losses": 77,
+    "winrate": 54.4,
+    "total": 2583
   },
   {
     "nombre": "AlphaGarden",
@@ -56,10 +56,10 @@
   {
     "nombre": "papoi",
     "rango": "EMERALD IV",
-    "lp": 1,
+    "lp": 0,
     "wins": 115,
-    "losses": 125,
-    "winrate": 47.9,
-    "total": 2001
+    "losses": 126,
+    "winrate": 47.7,
+    "total": 2000
   }
 ]
